@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Glass Calculator</title>
+
+    <meta name="theme-color" content="#6c63ff">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Loading Screen -->
+
+<div id="loader">
+
+    <div class="loader-ring"></div>
+
+    <h2>Premium Calculator</h2>
+
+</div>
+
+<!-- Animated Background -->
+
+<div class="gradient-bg"></div>
+
+<div id="particles"></div>
+
+<!-- Calculator -->
+
+<div class="calculator glass">
+
+    <!-- Header -->
+
+    <div class="top-bar">
+
+        <h2>
+
+            <i class="fa-solid fa-calculator"></i>
+
+            Calculator
+
+        </h2>
+
+        <div class="top-buttons">
+
+            <button id="themeToggle">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+            <button id="historyBtn">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Live Time -->
+
+    <div class="datetime">
+
+        <span id="date"></span>
+
+        <span id="time"></span>
+
+    </div>
+
+    <!-- Display -->
+
+    <div class="display">
+
+        <input
+            type="text"
+            id="expression"
+            readonly
+            placeholder="0">
+
+        <input
+            type="text"
+            id="result"
+            readonly
+            placeholder="0">
+
+    </div>
+
+    <!-- Scientific Panel -->
+
+    <div class="scientific">
+
+        <button data-value="sin(">sin</button>
+
+        <button data-value="cos(">cos</button>
+
+        <button data-value="tan(">tan</button>
+
+        <button data-value="sqrt(">√</button>
+
+        <button data-value="square">x²</button>
+
+        <button data-value="log(">log</button>
+
+        <button data-value="ln(">ln</button>
+
+        <button data-value="pi">π</button>
+
+        <button data-value="e">e</button>
+
+    </div>
+
+    <!-- Memory -->
+
+    <div class="memory">
+
+        <button id="mc">MC</button>
+
+        <button id="mr">MR</button>
+
+        <button id="mplus">M+</button>
+
+        <button id="mminus">M-</button>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <button class="clear operator">AC</button>
+
+        <button class="back operator">
+
+            <i class="fa-solid fa-delete-left"></i>
+
+        </button>
+
+        <button class="operator">%</button>
+
+        <button class="operator">/</button>
+
+        <button>7</button>
+
+        <button>8</button>
+
+        <button>9</button>
+
+        <button class="operator">*</button>
+
+        <button>4</button>
+
+        <button>5</button>
+
+        <button>6</button>
+
+        <button class="operator">-</button>
+
+        <button>1</button>
+
+        <button>2</button>
+
+        <button>3</button>
+
+        <button class="operator">+</button>
+
+        <button>0</button>
+
+        <button>.</button>
+
+        <button class="equals">=</button>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        <select id="themeSelector">
+
+            <option value="blue">Blue</option>
+
+            <option value="purple">Purple</option>
+
+            <option value="green">Green</option>
+
+        </select>
+
+    </div>
+
+</div>
+
+<!-- History Panel -->
+
+<div id="historyPanel">
+
+    <div class="history-header">
+
+        <h3>
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            History
+
+        </h3>
+
+        <button id="clearHistory">
+
+            Clear
+
+        </button>
+
+    </div>
+
+    <ul id="historyList"></ul>
+
+</div>
+
+<!-- Button Sound -->
+
+<audio id="clickSound">
+
+    <source src="click.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- JS -->
+
+<script>
+
+if("serviceWorker" in navigator){
+
+window.addEventListener("load",()=>{
+
+navigator.serviceWorker.register("service-worker.js");
+
+});
+
+}
+
+</script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
